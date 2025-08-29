@@ -1,0 +1,888 @@
+<div id="container">
+        <div class="section col-12" id="section01">
+            <div class="fullmain01" style="height:490px; ">
+                <div class="swiper-container main_swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide" style="height: 490px; background: #1a1a1a url('/static/image/1755760617593.jpg') no-repeat center center; ">
+                            <a href="/rview-101315_ikllkows">
+                                <div style=" margin:0 auto; width:1200px; height: 490px; "></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-container-mainbanner">
+                    <span class="swiper-mainbanner-next"></span>
+                    <span class="swiper-mainbanner-prev"></span>
+                </div>
+
+                <div class="swiper-container-pagination" style="width:1200px; margin: 0 auto; text-align: center;">
+                    <div class="swiper-pagination-mainbanner"></div>
+                </div>
+
+                <script>
+                    $(document).ready(function() {
+                        // 메인 배너 슬라이더 초기화
+                        var mainbanner_swiper = new Swiper('.main_swiper', {
+                            navigation: {
+                                nextEl: '.swiper-mainbanner-next',
+                                prevEl: '.swiper-mainbanner-prev',
+                            },
+                            pagination: {
+                                el: '.swiper-pagination-mainbanner',
+                                clickable : true
+                            },
+                            loop: true,
+                            autoplay: {
+                                delay: 5000,
+                                disableOnInteraction: false
+                            }
+                        });
+
+                        // 프리미엄폰 슬라이더 초기화
+                        var third_swiper_p = new Swiper('.third_swiper_p', {
+                            loop: true,
+                            slidesPerView: 3,
+                            observer: true,
+                            observeParents: true,
+                            autoplay: {
+                                delay: 5000,
+                                disableOnInteraction: false
+                            }
+                        });
+
+                        // 가성비폰 슬라이더 초기화
+                        var third_swiper_g = new Swiper('.third_swiper_g', {
+                            loop: true,
+                            slidesPerView: 3,
+                            observer: true,
+                            observeParents: true,
+                            autoplay: {
+                                delay: 5000,
+                                disableOnInteraction: false
+                            }
+                        });
+
+                        // 키즈ㆍ효도폰 슬라이더 초기화
+                        var third_swiper_h = new Swiper('.third_swiper_h', {
+                            loop: true,
+                            slidesPerView: 3,
+                            observer: true,
+                            observeParents: true,
+                            autoplay: {
+                                delay: 5000,
+                                disableOnInteraction: false
+                            }
+                        });
+
+                        // 인기휴대폰 슬라이더 초기화
+                        var fourth_swiper_b = new Swiper('.fourth_swiper_b', {
+                            loop: false,
+                            slidesPerView: 3,
+                            slidesPerColumnFill: 'row',
+                            slidesPerColumn: 2,
+                            spaceBetween: 30,
+                            observer: true,
+                            observeParents: true
+                        });
+
+                        // 탭 메뉴 기능
+                        $(".premiumtab").click(function() {
+                            $(".premiumtab").removeClass("active");
+                            $(this).addClass("active");
+                            var target = $(this).attr("opt");
+                            var targetid = "#"+target;
+                            $(".third_swiper_p, .third_swiper_g, .third_swiper_h").hide();
+                            $(targetid).show();
+                        });
+
+                        // 통신사별 탭 메뉴 기능
+                        $(".telecomtab").click(function() {
+                            $(".telecomtab").removeClass("active");
+                            $(this).addClass("active");
+                            var target = $(this).attr("opt");
+                            var targetid = "#"+target;
+                            $(".fourth_swiper_b, .fourth_swiper_s, .fourth_swiper_k, .fourth_swiper_l").hide();
+                            $(targetid).show();
+                        });
+
+                        // 검색 버튼 클릭
+                        $(document).on("click", ".search-btn", function() {
+                            $(".mainsearch").dialog({
+                                title:"검색하기",
+                                autoopen:false,
+                                center: true,
+                                modal:true,
+                                width:1000,
+                                height:500
+                            });
+                            $(".ui-dialog").css("padding","0").css("border","0px solid #ffffff");
+                            $(".ui-widget-content").css("background","rgba( 255, 255, 255, 0 )");
+                        });
+
+                        // 검색창 닫기
+                        $(document).on("click", ".searchboxclosebtn", function() {
+                            $(".mainsearch").dialog("close");
+                        });
+
+                        // 검색 실행
+                        $(document).on("click", ".searchbtnSubmit", function() {
+                            var query = $("#query").val();
+                            if(query.length < 2) {
+                                alert("검색어(최소 2자리이상)를 입력하여 주세요");
+                                $("#query").focus();
+                                return false;
+                            }
+                            // 검색 로직 구현
+                            console.log("검색어:", query);
+                        });
+
+                        // 기타 메뉴 호버
+                        $(document).on("mouseenter", ".etcboxpopup", function() {
+                            $(".etcTopbox").show();
+                        }).on("mouseleave", ".etcboxpopup", function() {
+                            $(".etcTopbox").hide();
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+
+        <div class="section col-12" id="section03">
+            <div class="centerform tac">
+                <h1 class="maintitle mt100">
+                    <div class="maintab">
+                        <span class="premiumtab active pointer" opt="premium">프리미엄폰</span>
+                        <span class="premiumtab pointer" opt="gasung">가성비폰</span>
+                        <span class="premiumtab pointer" opt="hyodo">키즈ㆍ효도폰</span>
+                    </div>
+                </h1>
+                
+                <!-- 프리미엄폰 섹션 -->
+                <div class="swiper-container third_swiper_p" id="premium">
+                    <div class="swiper-wrapper mt30">
+                        <div class="swiper-slide">
+                            <a href="/search-SM-F741N_512G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735535758759.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">갤럭시Z플립6 512G</h3>
+                                    <p>갤럭시 Z 플립 사상 가장 콤팩트한 사이즈</p>
+                                    <p>플렉스윈도우로 확장된 통역 경험</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxOSZndHlwZT0x">
+                                                        <img src="/static/picture/1720406880721.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxOSZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">58,267</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxMSZndHlwZT0x">
+                                                        <img src="/static/picture/1720406880721.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxMSZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon LGT">LGU+</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">62,933</span>원
+                                                            </p>
+                                                            <p class="mt5">5G 스탠다드 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/search-IP16PM_512G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735536294120.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">아이폰16프로맥스 512G</h3>
+                                    <p>견고한 티타늄 디자인</p>
+                                    <p>48MP 울트라 와이드 카메라</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc1MCZndHlwZT0x">
+                                                        <img src="/static/picture/1726034958086.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc1MCZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">80,833</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/search-SM-F956N_512G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735536498652.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">갤럭시Z폴드6 512G</h3>
+                                    <p>더 강력해진 능력</p>
+                                    <p>몰입을 부르는 대화면 디스플레이</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxNyZndHlwZT0x">
+                                                        <img src="/static/picture/1720406762660.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxNyZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">89,296</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcwOSZndHlwZT0x">
+                                                        <img src="/static/picture/1720406762660.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcwOSZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon LGT">LGU+</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">93,962</span>원
+                                                            </p>
+                                                            <p class="mt5">5G 스탠다드 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 가성비폰 섹션 -->
+                <div class="swiper-container third_swiper_g" id="gasung" style="display: none;">
+                    <div class="swiper-wrapper mt30">
+                        <div class="swiper-slide">
+                            <a href="/search-IP16P_256G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735536294120.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">아이폰16프로 256G</h3>
+                                    <p>프로 그 이상</p>
+                                    <p>상시 표시형 디스플레이</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc1MyZndHlwZT0x">
+                                                        <img src="/static/picture/1726034958086.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc1MyZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">59,750</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/search-SM-F741N_256G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735535758759.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">갤럭시Z플립6 256G</h3>
+                                    <p>갤럭시 Z 플립 사상 가장 콤팩트한 사이즈</p>
+                                    <p>플렉스윈도우로 확장된 통역 경험</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcyMCZndHlwZT0x">
+                                                        <img src="/static/picture/1720406880721.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcyMCZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">51,667</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxMiZndHlwZT0x">
+                                                        <img src="/static/picture/1720406880721.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxMiZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon LGT">LGU+</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">56,333</span>원
+                                                            </p>
+                                                            <p class="mt5">5G 스탠다드 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/search-SM-F956N_256G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735536498652.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">갤럭시Z폴드6 256G</h3>
+                                    <p>더 강력해진 능력</p>
+                                    <p>몰입을 부르는 대화면 디스플레이</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxOCZndHlwZT0x">
+                                                        <img src="/static/picture/1720406762660.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxOCZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">82,696</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxMCZndHlwZT0x">
+                                                        <img src="/static/picture/1720406762660.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcxMCZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon LGT">LGU+</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">87,362</span>원
+                                                            </p>
+                                                            <p class="mt5">5G 스탠다드 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 키즈ㆍ효도폰 섹션 -->
+                <div class="swiper-container third_swiper_h" id="hyodo" style="display: none;">
+                    <div class="swiper-wrapper mt30">
+                        <div class="swiper-slide">
+                            <a href="/search-IP16_128G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735538419624.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">아이폰16 128G</h3>
+                                    <p>울트라 와이드 카메라</p>
+                                    <p>배터리 사용 시간 대폭 증가</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc2MCZndHlwZT0x">
+                                                        <img src="/static/picture/1726035316481.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc2MCZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">40,958</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/search-SM-S921N_256G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735538685948.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">갤럭시S24 256G</h3>
+                                    <p>눈앞에서 펼쳐지는 AI 매직</p>
+                                    <p>다른 언어에도 당당하게, 실시간 통역</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcwMyZndHlwZT0x">
+                                                        <img src="/static/picture/1705281504157.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDcwMyZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">41,042</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/search-IP16PL_128G">
+                                <div style="width: 460px; height: 256px;">
+                                    <img src="/static/picture/1735539389197.jpg" style="width: 100%;">
+                                </div>
+                                <div style="text-align: left; padding: 20px; background-color: #fff; width: 430px; position: relative; top: -70px;">
+                                    <h3 class="mb20" style="font-size: 20px;">아이폰16플러스 128G</h3>
+                                    <p>견고하고 화사한 디자인</p>
+                                    <p>울트라 와이드 카메라</p>
+                                </div>
+                            </a>
+                            
+                            <div style="width: 460px; position: relative; top: -60px;">
+                                <ul>
+                                    <li>
+                                        <div class="items_group">
+                                            <dl>
+                                                <dt>
+                                                    <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc1NyZndHlwZT0x">
+                                                        <img src="/static/picture/1726035316481.jpg" class="listimg">
+                                                    </a>
+                                                </dt>
+                                                <dd>
+                                                    <div class="items_group_info">
+                                                        <a href="/bWVyYz0wJm1lY2h0X3R5cGU9MTAzJmNvZGU9NDc1NyZndHlwZT0x">
+                                                            <p>
+                                                                <span class="telecomicon SKT">SKT</span>
+                                                            </p>
+                                                            <p class="mt5">
+                                                                월 <span class="price">45,083</span>원
+                                                            </p>
+                                                            <p class="mt5">5GX 플래티넘 기준</p>
+                                                        </a>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    var third_swiper_p = new Swiper('.third_swiper_p', {
+                        loop:true,
+                        slidesPerView: 3,
+                        observer: true,
+                        observeParents: true,
+                        autoplay: {
+                            delay: 5000,
+                            disableOnInteraction: false
+                        }
+                    });
+
+                    var third_swiper_g = new Swiper('.third_swiper_g', {
+                        loop:true,
+                        slidesPerView: 3,
+                        observer: true,
+                        observeParents: true,
+                        autoplay: {
+                            delay: 5000,
+                            disableOnInteraction: false
+                        }
+                    });
+
+                    var third_swiper_h = new Swiper('.third_swiper_h', {
+                        loop:true,
+                        slidesPerView: 3,
+                        observer: true,
+                        observeParents: true,
+                        autoplay: {
+                            delay: 5000,
+                            disableOnInteraction: false
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+
+        <div class="section col-12" id="section05">
+            <div class="centerform tac">
+                <h1 class="maintitle mt100">
+                    <div class="maintab">
+                        <span class="telecomtab active pointer" opt="bestphone">인기휴대폰</span>
+                        <span class="telecomtab pointer" opt="sktelecom">SK텔레콤</span>
+                        <span class="telecomtab pointer" opt="kttelecom">KT</span>
+                        <span class="telecomtab pointer" opt="lgtelecom">LG U+</span>
+                    </div>
+                </h1>
+                
+                <!-- 인기휴대폰 섹션 -->
+                <div class="swiper-container fourth_swiper_b" id="bestphone">
+                    <div class="swiper-wrapper mt30">
+                        <div class="swiper-slide items_telecom">
+                            <div class="itembox">
+                                <dl>
+                                    <dt class="mt20">
+                                        <span class="countbtn">1위</span>
+                                        <a href="/search-IPHONE_13_MINI_128G"><img src="/static/picture/1632467719111.jpg"></a>
+                                    </dt>
+                                    <dd>
+                                        <h4 class="mb10">
+                                            <span class="telecomicon SKT">SKT</span>
+                                            아이폰13미니 128G
+                                        </h4>
+                                        <p class="mb10">IPHONE_13_MINI_128G</p>
+                                        <p class="linkarea">
+                                            <a href="/search-IPHONE_13_MINI_128G">자세히보기</a>
+                                            <span class="bar">|</span>
+                                            <a href="javascript:void(0);" class="telecomcompbtn pointer" p_group="IPHONE_13_MINI_128G">통신사비교</a>
+                                        </p>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide items_telecom">
+                            <div class="itembox">
+                                <dl>
+                                    <dt class="mt20">
+                                        <span class="countbtn">2위</span>
+                                        <a href="/search-IPHONE_13_MINI_128G"><img src="/static/picture/1632467719111.jpg"></a>
+                                    </dt>
+                                    <dd>
+                                        <h4 class="mb10">
+                                            <span class="telecomicon KTF">KT</span>
+                                            아이폰13미니 128G
+                                        </h4>
+                                        <p class="mb10">AIP13M-128</p>
+                                        <p class="linkarea">
+                                            <a href="/search-IPHONE_13_MINI_128G">자세히보기</a>
+                                            <span class="bar">|</span>
+                                            <a href="javascript:void(0);" class="telecomcompbtn pointer" p_group="IPHONE_13_MINI_128G">통신사비교</a>
+                                        </p>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide items_telecom">
+                            <div class="itembox">
+                                <dl>
+                                    <dt class="mt20">
+                                        <span class="countbtn">3위</span>
+                                        <a href="/search-IPHONE_13_MINI_128G"><img src="/static/picture/1632467719111.jpg"></a>
+                                    </dt>
+                                    <dd>
+                                        <h4 class="mb10">
+                                            <span class="telecomicon LGT">LGU+</span>
+                                            아이폰13미니 128G
+                                        </h4>
+                                        <p class="mb10">A2628-128</p>
+                                        <p class="linkarea">
+                                            <a href="/search-IPHONE_13_MINI_128G">자세히보기</a>
+                                            <span class="bar">|</span>
+                                            <a href="javascript:void(0);" class="telecomcompbtn pointer" p_group="IPHONE_13_MINI_128G">통신사비교</a>
+                                        </p>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide items_telecom">
+                            <div class="itembox">
+                                <dl>
+                                    <dt class="mt20">
+                                        <span class="countbtn">4위</span>
+                                        <a href="/search-IPHONE_13_128"><img src="/static/picture/1632464175070.jpg"></a>
+                                    </dt>
+                                    <dd>
+                                        <h4 class="mb10">
+                                            <span class="telecomicon LGT">LGU+</span>
+                                            아이폰13 128G
+                                        </h4>
+                                        <p class="mb10">A2633-128</p>
+                                        <p class="linkarea">
+                                            <a href="/search-IPHONE_13_128">자세히보기</a>
+                                            <span class="bar">|</span>
+                                            <a href="javascript:void(0);" class="telecomcompbtn pointer" p_group="IPHONE_13_128">통신사비교</a>
+                                        </p>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide items_telecom">
+                            <div class="itembox">
+                                <dl>
+                                    <dt class="mt20">
+                                        <span class="countbtn">5위</span>
+                                        <a href="/search-IPHONE_13_PRO_128G"><img src="/static/picture/1632462665665.jpg"></a>
+                                    </dt>
+                                    <dd>
+                                        <h4 class="mb10">
+                                            <span class="telecomicon LGT">LGU+</span>
+                                            아이폰13프로 128G
+                                        </h4>
+                                        <p class="mb10">A2638-128</p>
+                                        <p class="linkarea">
+                                            <a href="/search-IPHONE_13_PRO_128G">자세히보기</a>
+                                            <span class="bar">|</span>
+                                            <a href="javascript:void(0);" class="telecomcompbtn pointer" p_group="IPHONE_13_PRO_128G">통신사비교</a>
+                                        </p>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide items_telecom">
+                            <div class="itembox">
+                                <dl>
+                                    <dt class="mt20">
+                                        <span class="countbtn">6위</span>
+                                        <a href="/search-IP14_128G"><img src="/static/picture/1664159825791.jpg"></a>
+                                    </dt>
+                                    <dd>
+                                        <h4 class="mb10">
+                                            <span class="telecomicon LGT">LGU+</span>
+                                            아이폰14 128
+                                        </h4>
+                                        <p class="mb10">A2882-128</p>
+                                        <p class="linkarea">
+                                            <a href="/search-IP14_128G">자세히보기</a>
+                                            <span class="bar">|</span>
+                                            <a href="javascript:void(0);" class="telecomcompbtn pointer" p_group="IP14_128G">통신사비교</a>
+                                        </p>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 날개배너 -->
+    <div id="floatr">
+        <table class="wingbanner_002">
+            <tr>
+                <td>
+                    <div class="wingarea">
+                        <ul>
+                            <li><img src="/static/picture/jehucard_wing.jpg" class="popjehucard pointer" alt="제휴카드 등록"></li>
+                        </ul>
+                        <ul>
+                            <li><img src="/static/picture/phone_open.jpg" class="phoneopenBtn pointer" alt="1:1해피콜요청"></li>
+                        </ul>
+                        <ul>
+                            <li><img src="/static/picture/online_order_write.jpg" class="tgateopenBtn pointer" alt="통신사 전용신청서 작성"></li>
+                        </ul>
+                        <ul class="top">
+                            <li><a href="#" class="top"><img src="/static/picture/top_wing.jpg" alt="처음으로"></a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="floatl">
+        <table class="wingbanner"></table>
+    </div>
+
+    <!-- 검색 팝업 -->
+    <div class="mainsearch">
+        <h2>모델명 또는 닉네임을 입력하여 주세요. <span class="searchboxclosebtn"><img src="/static/picture/popup_close_btn_white.png"></span></h2>
+        <input type="text" name="query" id="query" value="" class="search_input">
+        <button class="searchbtnSubmit">검색하기</button>
+        <div id="queryresult"></div>
+    </div>
+
+    <div id="dialog-confirm"></div>
+    <div id="modal-confirm"></div>
+    <div id="wing-confirm"></div>
+    <div id="mask"></div>
+</div>
+
+

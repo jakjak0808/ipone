@@ -1,0 +1,259 @@
+﻿.cbp-hrmenu {
+	width: 100%;
+	margin-top: 0;
+	border-bottom: 2px solid #000000;
+	background-color:#ffffff;
+	z-index:9999999;
+}
+
+/* general ul style */
+.cbp-hrmenu ul {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+}
+
+/* first level ul style */
+.cbp-hrmenu > ul,
+.cbp-hrmenu .cbp-hrsub-inner {
+	width: 90%;
+	max-width: 1100px;
+	min-width: 1100px;
+	margin: 0 auto;
+	padding: 0 0 0 1.875em;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner2 {
+	width: 90%;
+	max-width: 1050px;
+	margin: 0 auto;
+	padding: 0 1.875em;
+}
+
+.cbp-hrmenu > ul > li {
+	display: inline-block;
+}
+
+.cbp-hrmenu > ul > li > a {
+	font-weight: 700;
+	color: #999;
+	padding: 2.0em 1.2em 2.4em 1.2em;
+	display: inline-block;
+	height:1.4em;
+}
+
+.cbp-hrmenu > ul > li > a:hover {
+	color: #47a3da;
+}
+
+.cbp-hrmenu > ul > li.cbp-hropen a,
+.cbp-hrmenu > ul > li.cbp-hropen > a:hover {
+	color: #666666;
+	/* background: #47a3da;*/
+}
+
+/* sub-menu */
+.cbp-hrmenu .cbp-hrsub {
+	display: none;
+	position: absolute;
+	background: #ffffff;
+	width: 100%;
+	left: 0;
+	z-index: 111;
+	border-top:2px solid #000000;
+	border-bottom:2px solid #e3e3e3;
+}
+
+/* sub-menu */
+.cbp-hrmenu .cbp-hrsub2 {
+	display: none;
+	background: #ffffff;
+	width: 100px;
+	left: 0;
+	z-index: 111;
+	border-top:2px solid #000000;
+	border-bottom:2px solid #e3e3e3;
+}
+
+.cbp-hropen .cbp-hrsub {
+	display: block;
+	padding-bottom: 3em;
+}
+
+.cbp-hropen .cbp-hrsub300 {
+	display: block;
+	padding-bottom: 3em;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner > div {
+	width: 250px;
+	float: left;
+	padding: 0 0.7em 0 0.7em ;
+}
+.cbp-hrmenu .cbp-hrsub-inner > div:first-child {
+	width: 450px;
+	padding: 0 0.7em 0 2em;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner:before,
+.cbp-hrmenu .cbp-hrsub-inner:after {
+	content: " ";
+	display: table;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner:after {
+	clear: both;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner > div a {
+	line-height: 2em;
+}
+.cbp-hrmenu .cbp-hrsub-inner > div > ul > li > h1 {
+	margin:1em 0 0.4em 0;
+	font-size:1.1em;
+	color:#444444;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner > div > ul > li > .smallsub > ul > li{
+	float:left;
+}
+.cbp-hrmenu .cbp-hrsub-inner > div > ul > li > .smallsub > ul > li a:hover {text-decoration: none; color: #e9589a;}
+
+.cbp-hrmenu .cbp-hrsub-inner > div > ul > li > .smallsub > ul > .kan{
+	padding: 2px 7px 0 7px;
+}
+.cbp-hrmenu .cbp-hrsub-inner > div > ul > li > .smallsub:after {
+	content:""; display:table; clear: both;
+}
+.cbp-hrmenu .cbp-hrsub-inner > div a {
+	line-height: 1.7em;
+	text-decoration: none;
+}
+
+
+.cbp-hrmenu .cbp-hrsub-inner2 > div {
+	width: 290px;
+	float: left;
+	padding: 0 0.7em 1.7em 0.7em ;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner2:before,
+.cbp-hrmenu .cbp-hrsub-inner2:after {
+	content: " ";
+	display: table;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner2:after {
+	clear: both;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner2 > div a {
+	line-height: 2em;
+}
+.cbp-hrmenu .cbp-hrsub-inner2 > div > ul > li:first-child {
+	padding-top:0.5em;
+}
+.cbp-hrmenu .cbp-hrsub-inner2 > div > ul > li > h1 {
+	margin:1em 0 0.4em 0;
+	font-size:1.1em;
+	color:#444444;
+}
+
+.cbp-hrmenu .cbp-hrsub-inner2 > div > ul > li > .smallsub > ul > li{
+	float:left;
+}
+.cbp-hrmenu .cbp-hrsub-inner2 > div > ul > li > .smallsub > ul > li a:hover {text-decoration: none; color: #e9589a;}
+
+.cbp-hrmenu .cbp-hrsub-inner2 > div > ul > li > .smallsub > ul > .kan{
+	padding: 2px 7px 0 7px;
+}
+.cbp-hrmenu .cbp-hrsub-inner2 > div > ul > li > .smallsub:after {
+	content:""; display:table; clear: both;
+}
+.cbp-hrmenu .cbp-hrsub-inner2 > div a {
+	line-height: 1.7em;
+	text-decoration: none;
+}
+
+
+.cbp-hrmenu .pretigearea{
+	float:right;
+	background-color: #555555;
+	height:44px;
+	padding: 0 1.7em 0 2.2em;
+}
+
+.cbp-hrsub h4 {
+	font-family:"Nanum Gothic";
+	color: #444444;
+	padding: 2em 0 0.6em;
+	margin: 0;
+	font-size: 140%;
+	font-weight: bold;
+	border-bottom:2px solid #444444;
+}
+.cbp-hrsub h4 span{
+	float:right;
+	position: relative;
+	top:-0.5em;
+}
+
+/* Examples for media queries */
+/*
+@media screen and (max-width: 52.75em) { 
+
+	.cbp-hrmenu {
+		font-size: 80%;
+	}
+
+}
+
+@media screen and (max-width: 43em) { 
+
+	.cbp-hrmenu {
+		font-size: 120%;
+		border: none;
+	}
+
+	.cbp-hrmenu > ul,
+	.cbp-hrmenu .cbp-hrsub-inner {
+		width: 100%;
+		padding: 0;
+	}
+
+	.cbp-hrmenu .cbp-hrsub-inner {
+		padding: 0 2em;
+		font-size: 75%;
+	}
+
+	.cbp-hrmenu > ul > li {
+		display: block;
+		border-bottom: 4px solid #47a3da;
+	}
+
+	.cbp-hrmenu > ul > li > a { 
+		display: block;
+		padding: 1em 3em;
+	}
+
+	.cbp-hrmenu .cbp-hrsub { 
+		position: relative;
+	}
+
+	.cbp-hrsub h4 {
+		padding-top: 0.6em;
+	}
+
+}
+
+@media screen and (max-width: 36em) { 
+	.cbp-hrmenu .cbp-hrsub-inner > div {
+		width: 100%;
+		float: none;
+		padding: 0 2em;
+	}
+}
+*/
+
+
+

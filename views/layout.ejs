@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Script-Type" content="text/javascript">
+    <meta http-equiv="Content-Style-Type" content="text/css">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    
+    <meta name="google-site-verification" content="V91wZK8M-loIIhflHHn7yX15Ii0Xc7x1c9bUH14L5ik">
+    <meta name="google-signin-scope" content="profile email">
+    <meta name="google-signin-client_id" content="62889918633-6sqcprsp3imfehf1o4es23tqf194ncam.apps.googleusercontent.com">
+    <meta name="naver-site-verification" content="d646b838466b02852924671bf18a607a304e1e73">
+    
+    <meta name="description" content="<%= description %>">
+    <meta name="keywords" content="<%= typeof keywords !== 'undefined' ? keywords : '아이폰17, 아이폰17사전예약, 아이폰17프로, 아이폰17에어, 최대30%할인, 사은품, 자급제, 쿠팡자급제, 요금제비교, SKT, KT, LG유플러스' %>">
+    
+    <meta itemprop="name" content="<%= title %>">
+    <meta itemprop="image" content="https://img.mnprice.com/data/upload/mnprice_new_logo.png">
+    <meta itemprop="description" content="<%= description %>">
+    <meta itemprop="url" content="https://www.mnprice.com">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="엠엔프라이스">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:image" content="<%= typeof ogImage !== 'undefined' ? ogImage : 'https://img.mnprice.com/data/upload/mnprice_new_logo.png' %>">
+    <meta property="og:url" content="<%= typeof canonical !== 'undefined' ? canonical : 'https://www.mnprice.com' %>">
+    <meta property="fb:app_id" content="1187142057967863">
+    
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<%= title %>">
+    <meta name="twitter:description" content="<%= description %>">
+    <meta name="twitter:image" content="<%= typeof ogImage !== 'undefined' ? ogImage : 'https://img.mnprice.com/data/upload/mnprice_new_logo.png' %>">
+    <meta name="twitter:domain" content="https://www.mnprice.com">
+    
+    <link rel="canonical" href="<%= typeof canonical !== 'undefined' ? canonical : 'https://www.mnprice.com' %>">
+    
+    <title><%= title %></title>
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/resources/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/resources/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/resources/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/resources/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/resources/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/resources/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/resources/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/resources/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/resources/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/resources/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/resources/favicon/manifest.json">
+    
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/resources/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/test.css">
+    <link rel="stylesheet" href="/static/css/default.css">
+    <link rel="stylesheet" href="/static/css/common.css">
+    <link rel="stylesheet" href="/static/css/component.css">
+    <link rel="stylesheet" href="/static/css/contents.css">
+    <link rel="stylesheet" href="/static/css/board.css">
+    <link rel="stylesheet" href="/static/css/reserve.css">
+    <link rel="stylesheet" href="/static/css/pager.css">
+    <link rel="stylesheet" href="/static/css/jquery-ui-1.10.3.custom.css">
+    <link rel="stylesheet" href="/static/css/jquery.mSimpleSlidebox.css">
+    <link rel="stylesheet" href="/static/css/magnificpopup.css">
+    <link rel="stylesheet" href="/static/css/nanumsquare.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.css">
+    <link rel="stylesheet" href="/static/css/pretendard-dynamic-subset.min.css">
+    <link rel="stylesheet" href="/static/css/swiper.css">
+    <link rel="stylesheet" href="/static/css/tooltipster.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Header -->
+    <%- include('partials/header') %>
+    
+    <!-- Main Content -->
+    <main>
+        <%- body %>
+    </main>
+    
+    <!-- Footer -->
+    <%- include('partials/footer') %>
+    
+    <!-- JavaScript -->
+    <script src="/static/js/jquery-3.6.0.min.js"></script>
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/component.js"></script>
+    <script src="/static/js/contents.js"></script>
+    <script src="/static/js/board.js"></script>
+    <script src="/static/js/reserve.js"></script>
+    <script src="/static/js/jquery-ui-1.10.3.custom.js"></script>
+    <script src="/static/js/jquery.mSimpleSlidebox.js"></script>
+    <script src="/static/js/jquery.magnific-popup.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/swiper.min.js"></script>
+    <script src="/static/js/jquery.tooltipster.min.js"></script>
+    <script src="/static/js/clipboard.min.js"></script>
+    <script src="/static/js/apiclient.js"></script>
+</body>
+</html>
